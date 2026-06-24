@@ -1,0 +1,35 @@
+{
+  "name": "scott-ai-sim",
+  "version": "1.0.0",
+  "description": "Desktop AI chatbot with integrated physics simulation, similar to Claude/Gemini",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "dist": "electron-builder",
+    "package": "electron-builder --dir"
+  },
+  "author": "SCOTT YANN",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^31.0.0",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "com.scottai.sim",
+    "productName": "Scott AI Sim",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "**/*",
+      "!dist",
+      "!node_modules/.cache/**"
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ]
+    }
+  }
+}

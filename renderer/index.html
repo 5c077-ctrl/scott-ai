@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scott AI — Chatbot & Simulation</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <div id="app">
+    <!-- ============ SIDEBAR ============ -->
+    <aside id="sidebar">
+      <div class="brand">
+        <div class="logo">✦</div>
+        <div>
+          <div class="brand-name">Scott AI</div>
+          <div class="brand-sub">Chat • Sim • Games</div>
+        </div>
+      </div>
+
+      <button id="new-chat" class="new-chat-btn">＋ New chat</button>
+
+      <div class="history-label">History</div>
+      <div id="history-list" class="history-list"></div>
+
+      <div class="sidebar-footer">
+        <button id="open-settings" class="ghost-btn">⚙ Settings</button>
+        <span id="conn-status" class="status offline">offline</span>
+      </div>
+    </aside>
+
+    <!-- ============ CHAT ============ -->
+    <main id="chat-area">
+      <div id="messages" class="messages">
+        <div class="welcome">
+          <div class="welcome-logo">✦</div>
+          <h1>Welcome to Scott AI</h1>
+          <p>Ask anything, run a live physics simulation, or play a quick game.</p>
+          <div class="suggestions">
+            <button class="chip" data-fill="Explain how gravity works simply">💡 Explain gravity</button>
+            <button class="chip" data-fill="/sim spawn 60">🌌 Spawn particles</button>
+            <button class="chip" data-fill="/sim gravity 0.6">⬇ Set gravity</button>
+            <button class="chip" data-fill="Write a haiku about the stars">📝 Write a haiku</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="composer">
+        <textarea id="input" rows="1" placeholder="Message Scott AI…  (try /sim help)"></textarea>
+        <button id="send" title="Send">➤</button>
+      </div>
+      <div class="composer-hint">Enter to send • Shift+Enter for newline • <code>/sim</code> controls the simulation
+      </div>
+    </main>
+
+    <!-- ============ RIGHT PANEL ============ -->
+    <section id="panel">
+      <div class="panel-tabs">
+        <button class="tab active" data-tab="sim">🌌 Simulation</button>
+        <button class="tab" data-tab="games">🎮 Games</button>
+      </div>
+
+      <!-- Simulation tab -->
+      <div class="tab-content active" id="tab-sim">
+        <canvas id="sim-canvas"></canvas>
+        <div class="sim-controls">
+          <label>Gravity <input id="ctrl-gravity" type="range" min="-1" max="2" step="0.05" value="0.4"></label>
+          <label>Wind <input id="ctrl-wind" type="range" min="-3" max="3" step="0.1" value="0"></label>
+          <div class="sim-buttons">
+            <button id="sim-spawn">＋ Spawn</button>
+            <button id="sim-reset">↺ Reset</button>
+            <button id="sim-toggle">⏸ Pause</button>
+          </div>
+          <div id="sim-info" class="sim-info">particles: 0</div>
+        </div>
+      </div>
+
+      <!-- Games tab -->
+      <div class="tab-content" id="tab-games">
+        <div class="game-picker">
+          <button class="game-btn active" data-game="chess">♟ Chess</button>
+          <button class="game-btn" data-game="football">⚽ Football</button>
+          <button class="game-btn" data-game="catch">🪣 Catch</button>
+        </div>
+        <canvas id="game-canvas"></canvas>
+        <div class="game-bar">
+          <span id="game-score">Score: 0</span>
+          <button id="game-start">▶ Start</button>
+        </div>
+        <div id="game-help" class="game-help"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============ SETTINGS MODAL ============ -->
+  <div id="settings-modal" class="modal hidden">
+    <div class="modal-card">
+      <h2>Settings</h2>
+      <p class="modal-sub">Connect an OpenAI-compatible API for full AI responses. Leave blank to use offline mode.</p>
+
+      <label class="field">Provider
+        <select id="set-provider">
+          <option value="openai">OpenAI</option>
+          <option value="openrouter">OpenRouter</option>
+          <option value="groq">Groq</option>
+          <option value="custom">Custom</option>
+        </select>
+      </label>
+
+      <label class="field">API Key
+        <input id="set-key" type="password" placeholder="sk-..." />
+      </label>
+
+      <label class="field">Model
+        <input id="set-model" type="text" placeholder="gpt-4o-mini" />
+      </label>
+
+      <div class="advanced">
+        <label class="field">API Host
+          <input id="set-host" type="text" placeholder="api.openai.com" />
+        </label>
+        <label class="field">API Path
+          <input id="set-path" type="text" placeholder="/v1/chat/completions" />
+        </label>
+      </div>
+
+      <div class="modal-actions">
+        <button id="set-cancel" class="ghost-btn">Cancel</button>
+        <button id="set-save" class="primary-btn">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="simulation.js"></script>
+  <script src="games.js"></script>
+  <script src="renderer.js"></script>
+</body>
+
+</html>
